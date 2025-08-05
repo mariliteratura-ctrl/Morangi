@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Morango do Amor Motivacional</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle, #fff0f5 0%, #ffccda 100%);
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .morango {
+      width: 180px;
+      height: 230px;
+      background: radial-gradient(circle at 30% 30%, #ff5a5f, #c70039);
+      border-radius: 50% 50% 60% 60% / 60% 60% 40% 40%;
+      position: relative;
+      box-shadow: 0 0 20px rgba(255, 0, 100, 0.4);
+      animation: brilho 2s infinite alternate;
+    }
+    .folhas {
+      position: absolute;
+      top: -30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+    }
+    .folha {
+      width: 40px;
+      height: 20px;
+      background: linear-gradient(to bottom, #228B22, #006400);
+      border-radius: 50% 50% 0 0;
+      transform: rotate(-10deg);
+    }
+    .folha:nth-child(2) {
+      transform: rotate(10deg);
+    }
+    .frase {
+      margin-top: 40px;
+      max-width: 70%;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(255, 0, 100, 0.2);
+      text-align: center;
+      font-size: 1.2em;
+      color: #444;
+      animation: aparecer 1s ease;
+    }
+    button {
+      margin-top: 30px;
+      padding: 12px 20px;
+      font-size: 1em;
+      background-color: #ff5a5f;
+      border: none;
+      border-radius: 20px;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(255, 0, 100, 0.4);
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background-color: #c70039;
+    }
+    @keyframes brilho {
+      from { box-shadow: 0 0 10px rgba(255, 0, 100, 0.2); }
+      to { box-shadow: 0 0 30px rgba(255, 0, 100, 0.6); }
+    }
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="morango">
+    <div class="folhas">
+      <div class="folha"></div>
+      <div class="folha"></div>
+    </div>
+  </div>
+  <div class="frase" id="frase">Clique no botão para receber sua motivação!</div>
+  <button onclick="novaFrase()">🍓 Nova Motivação</button>
+  <script>
+    const frases = [
+      "Você é mais capaz do que imagina. Continue tentando.",
+      "Cada esforço que você faz agora é um passo para o seu futuro.",
+      "Errar faz parte do aprendizado. Permita-se aprender.",
+      "Organização e persistência são aliadas poderosas.",
+      "Estudar é investir em si mesmo.",
+      "Hoje pode ser difícil, mas amanhã será fruto do seu esforço.",
+      "Sua dedicação hoje define suas conquistas amanhã.",
+      "Você não precisa saber tudo de imediato — o importante é seguir aprendendo.",
+      "Desafios existem para mostrar do que você é capaz.",
+      "A disciplina constrói caminhos onde o talento sozinho não alcança.",
+      "Cada dúvida é uma oportunidade de crescer.",
+      "Seja gentil consigo mesmo durante o processo.",
+      "Seu ritmo é válido. Aprenda do seu jeito.",
+      "A busca pelo conhecimento transforma realidades.",
+      "Não desista antes de tentar mais uma vez.",
+      "Você está construindo algo importante.",
+      "Valorize seu caminho, mesmo que ele pareça lento.",
+      "Concentre-se no progresso, não na perfeição.",
+      "Toda grande jornada começa com pequenos passos.",
+      "Você tem tudo para ir além. Acredite no processo."
+    ];
+    function novaFrase() {
+      const frase = frases[Math.floor(Math.random() * frases.length)];
+      const div = document.getElementById("frase");
+      div.style.opacity = 0;
+      setTimeout(() => {
+        div.textContent = frase;
+        div.style.opacity = 1;
+      }, 200);
+    }
+  </script>
+</body>
+</html>
